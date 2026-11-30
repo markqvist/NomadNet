@@ -1811,10 +1811,8 @@ class Browser:
                 pass
 
     def load_page(self):
-        if self.request_data == None:
-            cached = self.get_cached(self.current_url())
-        else:
-            cached = None
+        if self.request_data == None: cached = self.get_cached(self.current_url())
+        else:                         cached = None
 
         if cached:
             self.status = Browser.DONE
@@ -2062,6 +2060,10 @@ class Browser:
         try:
             self.status = Browser.DONE
             self.page_data = request_receipt.response
+
+            if hasattr(self.page_data, "read"):
+                self.page_data = self.page_data.read()
+
             self.markup = self.page_data.decode("utf-8")
 
             self.page_background_color = None
